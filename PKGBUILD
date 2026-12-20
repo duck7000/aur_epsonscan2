@@ -5,7 +5,7 @@ _epsonscan2_non_free_plugin_version='1.0.0.7'
 pkgname=epsonscan2
 pkgver=6.7.94.0
 _pkgver="$pkgver-1"
-pkgrel=1
+pkgrel=2
 arch=('armv7h' 'x86_64')
 pkgdesc="Epson scanner management utility"
 url="https://download-center.epson.com/"
@@ -18,14 +18,16 @@ source=('https://download-center.epson.com/f/module/ad39b0da-850b-4e39-b8e0-500d
         '0003-Use-XDG-open-to-open-the-directory.patch'
         '0005-Fix-folder-creation-crash.patch'
         '0006-Fix-crash-no-serial-number.patch'
-        '0007-Detect-scanners-that-need-firmware.patch')
+        '0007-Detect-scanners-that-need-firmware.patch'
+        '0008-Fix-crash-simplex-only-ADF.patch')
 source_armv7h=('https://download-center.epson.com/f/module/64a489a9-661d-41fb-afd5-09da5e1a32d5/epsonscan2-bundle-6.7.94.0.armv7l.deb.tar.gz')
 source_x86_64=('https://download-center.epson.com/f/module/4c785440-32b9-4e17-bb60-5a82c92341dc/epsonscan2-bundle-6.7.94.0.x86_64.deb.tar.gz')
 b2sums=('2ee1c91bce7a153510714a548e48111bdff605cf2f0d05388a92714043c0ca41a4a41df0660d84c7f44c844af785b499772ef8d54773076fb2303c79b555ccb4'
         'e398e821704599be0b6ba9192c32411f92650f2e455b088718ba4b643562c21bc02044df30affe2b7ea99069cd0c1c59902e586e9de7e1bb9b3e0ae013c9e30d'
         '5e2af573e616a6afaeb4b9035e54f5a0e05684f194a5fac52eb9ced619fdc156a62ab22bcf62af14a058f74d80a6606abf5e056ea720109c013624802d4b62e5'
         '282a18ad086446f290d795141d63235e67416cea894945d2c65dac7ffa36b3288ef920ef627df349f06e5f482b16e8fa6dbd0064db4b701437a01b913bd8a3fb'
-        '5a3416356913438cfe901195198b0c00167d69f726ef2913e2dc209151d4c1b736c2a608e8b556bc201acc320548a56263f2782fdb79249c46e490ef756c2700')
+        '5a3416356913438cfe901195198b0c00167d69f726ef2913e2dc209151d4c1b736c2a608e8b556bc201acc320548a56263f2782fdb79249c46e490ef756c2700'
+        'e8039f0d036c762ec53d51c46425267c22a759725d05c7c6e55a81280a628a4351d7ebe5e9d728a9e9e8b3ba51b105c9980773f89088dbaefc56619466c473f8')
 b2sums_armv7h=('abe4214df3898d409cc149ee6b8ccab2f9d4678e1109350eb8887571cceb7de3b279d7635ca1763dcc665bce363d7c5820cbae128da164448bf9037176b8e48c')
 b2sums_x86_64=('ef0c3fdbc4dcdd7d3d739f8d52ab52296bba7d741c4be75366b7a3cd830b3ad31b083370a1e81b970d93bbaa94423e5bc68fafd53b352f7e8d391d6c78d5eab2')
 
@@ -63,6 +65,10 @@ prepare() {
     patch --directory="$srcdir/$pkgname-$_pkgver" --forward --binary \
           --strip=1 --input="$srcdir/$file.patch"
   done
+
+  # Fix a crash when the document feeder scans one side only (empty duplex list)
+  patch --directory="$srcdir/$pkgname-$_pkgver" --forward --binary \
+        --strip=1 --input="$srcdir/0008-Fix-crash-simplex-only-ADF.patch"
 
   # Remove Boost setting in CMake config that crashes the package build
   find "$srcdir/$pkgname-$_pkgver" -type f -name CMakeLists.txt \
