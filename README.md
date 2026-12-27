@@ -6,7 +6,7 @@ Changelog:<br>
 Updated to version 6.7.94.0<br>
 
 First install all depencencies:<br>
-yay -S libjpeg-turbo libpng libtiff libusb qt5-base sane zlib boost cmake qt5-singlecoreapplication rapidjson bbe libharu
+yay -S libjpeg-turbo libpng libtiff libusb qt5-base sane zlib boost cmake qt5-singlecoreapplication rapidjson bbe
     
 git clone https://github.com/duck7000/aur_epsonscan2.git
 
